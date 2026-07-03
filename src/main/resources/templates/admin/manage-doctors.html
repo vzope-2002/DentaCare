@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: layout(~{::section})}">
+<body>
+	<section>
+
+		<div class="dc-page-hero mb-4">
+			<div class="container">
+				<div
+					class="dc-page-hero__inner p-4 rounded-4 shadow-sm bg-white border-start border-4 border-primary">
+					<h2 class="fw-bold mb-1">Manage Medical Staff</h2>
+					<p class="text-muted mb-0">Register new doctors and view
+						medical license credentials.</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="container pb-5">
+
+			<div class="row g-4">
+
+				<div class="col-lg-4">
+					<div
+						class="dc-booking-card p-4 shadow-sm border-0 bg-white rounded-4 h-100">
+						<h5 class="fw-bold mb-4 text-primary">Add New Doctor</h5>
+
+						<form th:action="@{/admin/doctors/add}" th:object="${newDoctor}"
+							method="post">
+
+							<div class="mb-3">
+								<label class="form-label small fw-bold text-muted">Full
+									Name</label> <input type="text"
+									class="form-control bg-light" th:field="*{name}"
+									placeholder=" Sarah Jenkins" required>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label small fw-bold text-muted">Specialization</label>
+								<input type="text" class="form-control bg-light"
+									th:field="*{specialization}" placeholder="General Dentist"
+									required> </input>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label small fw-bold text-muted">Medical
+									License No.</label> <input type="text"
+									class="form-control bg-light border-primary border-opacity-50"
+									th:field="*{licenseNumber}"
+									placeholder="Required for Prescriptions" required>
+							</div>
+
+							<div class="row mb-4">
+								<div class="col-6">
+									<label class="form-label small fw-bold text-muted">Phone</label>
+									<input type="text" class="form-control bg-light"
+										placeholder="9876543210" th:field="*{phone}">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-bold text-muted">Email</label>
+									<input type="email" class="form-control bg-light"
+										placeholder="example@gmail.com" th:field="*{email}">
+								</div>
+								<!-- <div class="mb-4">
+									<label class="form-label small fw-bold text-muted">
+										Login Password</label>
+									<div class="input-group">
+										<span class="input-group-text bg-light border-end-0"> <svg
+												width="18" height="18" viewBox="0 0 24 24" fill="none"
+												stroke="currentColor" stroke-width="2">
+												<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+												<path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+										</span> <input type="password"
+											class="form-control bg-light border-start-0"
+											name="rawPassword" placeholder="Assign a secure password"
+											required>
+									</div>
+									<div class="form-text small">This will be emailed to the
+										doctor securely.</div>
+								</div> -->
+							</div>
+
+							<button type="submit"
+								class="btn dc-btn dc-btn--primary w-100 fw-bold">Register
+								Doctor</button>
+						</form>
+					</div>
+				</div>
+
+				<div class="col-lg-8">
+					<div
+						class="dc-booking-card p-4 shadow-sm border-0 bg-white rounded-4 h-100">
+						<h5 class="fw-bold mb-4 text-dark">Current Roster</h5>
+
+						<div class="table-responsive">
+							<table class="table table-hover align-middle">
+								<thead class="table-light text-muted small">
+									<tr>
+										<th scope="col">Doctor Name</th>
+										<th scope="col">Specialization</th>
+										<th scope="col">License No.</th>
+										<th scope="col">Contact</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:if="${#lists.isEmpty(doctors)}">
+										<td colspan="4" class="text-center py-4 text-muted">No
+											doctors registered yet. Add one using the form.</td>
+									</tr>
+
+									<tr th:each="doc : ${doctors}">
+										<td>
+											<div class="d-flex align-items-center">
+												<div
+													class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3"
+													style="width: 40px; height: 40px; font-weight: bold;">
+													<span th:text="${#strings.substring(doc.name,0,1)}">D</span>
+												</div>
+												<span class="fw-bold text-dark" th:text="${doc.name}">Dr.
+													Name</span>
+											</div>
+										</td>
+										<td><span
+											class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25"
+											th:text="${doc.specialization}">Specialty</span></td>
+										<td><code class="text-dark bg-light px-2 py-1 rounded"
+												th:text="${doc.licenseNumber}">LIC-123</code></td>
+										<td class="small text-muted">
+											<div th:text="${doc.phone}">Phone</div>
+											<div th:text="${doc.email}">Email</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>

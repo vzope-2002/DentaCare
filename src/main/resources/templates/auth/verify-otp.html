@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<body>
+<section>
+    <div class="container py-5" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="row w-100 justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                
+                <div class="dc-booking-card p-5 text-center shadow-lg border-0">
+                    <div class="mb-4">
+                        <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex justify-content-center align-items-center mb-3" style="width: 70px; height: 70px; color: #198754;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="fw-bold text-dark">Secure Reset</h3>
+                        <p class="text-muted small">
+                            <span th:if="${otpVerified == null}">An OTP has been dispatched to <strong th:text="${email}">your email</strong>.</span>
+                            <span th:if="${otpVerified != null}" class="text-success fw-bold">OTP Verified! Please create your new password.</span>
+                        </p>
+                    </div>
+
+                    <form th:if="${otpVerified == null}" th:action="@{/verify-otp}" method="post">
+                        <input type="hidden" name="email" th:value="${email}">
+
+                        <div class="input-group mb-4 shadow-sm">
+                            <div class="form-floating flex-grow-1">
+                                <input type="text" class="form-control fw-bold text-center" style="letter-spacing: 0.2em; font-size: 1.1rem; border-top-right-radius: 0; border-bottom-right-radius: 0;" id="otp" name="otp" placeholder="123456" maxlength="6" pattern="\d{6}" title="Please enter a 6-digit number" required>
+                                <label for="otp">6-Digit Server OTP</label>
+                            </div>
+                            <button type="submit" class="btn btn-success px-4 fw-bold" style="border-top-right-radius: 0.375rem; border-bottom-right-radius: 0.375rem;">
+                                Verify
+                            </button>
+                        </div>
+                    </form>
+
+                    <form th:if="${otpVerified != null}" th:action="@{/update-password}" method="post">
+                        <input type="hidden" name="email" th:value="${email}">
+                        <input type="hidden" name="otp" th:value="${otp}">
+
+                        <div class="form-floating mb-3 text-start">
+                            <input type="password" class="form-control" id="newPassword" name="newPassword" placeholder="New Password" required minlength="6">
+                            <label for="newPassword">New Password</label>
+                        </div>
+                        
+                        <div class="form-floating mb-4 text-start">
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required minlength="6">
+                            <label for="confirmPassword">Confirm Password</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-3 fw-bold mb-3 shadow-sm">
+                            Update Password
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <a th:href="@{/login}" class="text-muted text-decoration-none small fw-bold">
+                            Cancel Reset & Return to Login
+                        </a>
+                    </div>
+
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

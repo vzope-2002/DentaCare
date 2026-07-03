@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<section class="position-relative">
+    
+    <div class="dc-page-hero mb-4 pt-5">
+        <div class="container">
+            <div class="dc-page-hero__inner p-4 rounded-4 shadow-sm bg-white border-start border-4 border-warning">
+                <h2 class="fw-bold mb-1">Manage System Staff</h2>
+                <p class="text-muted mb-0">Create and manage access credentials for front desk receptionists.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+
+        <div class="row g-4">
+            
+            <div class="col-lg-4">
+                <div class="dc-booking-card p-4 shadow-sm border-0 bg-white rounded-4 h-100">
+                    <h5 class="fw-bold mb-4 text-warning">Create Staff Account</h5>
+                    
+                    <form th:action="@{/admin/receptionists/add}" method="post">
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Staff Email (Username)</label>
+                            <input type="email" class="form-control bg-light" name="email" placeholder="desk@dentacare.com" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">Temporary Password</label>
+                            <input type="password" class="form-control bg-light border-warning border-opacity-50" name="rawPassword" placeholder="Assign a secure password" required>
+                            <div class="form-text small">Receptionists will use this to access the front desk portal.</div>
+                        </div>
+
+                        <button type="submit" class="btn dc-btn dc-btn--primary w-100 fw-bold">Grant System Access</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="dc-booking-card p-4 shadow-sm border-0 bg-white rounded-4 h-100">
+                    <h5 class="fw-bold mb-4 text-dark">Active Receptionists</h5>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light text-muted small">
+                                <tr>
+                                    <th scope="col">System Username (Email)</th>
+                                    <th scope="col">Access Level</th>
+                                    <th scope="col" class="text-end">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${#lists.isEmpty(receptionists)}">
+                                    <td colspan="3" class="text-center py-4 text-muted">
+                                        No receptionists registered yet. Create an account to get started.
+                                    </td>
+                                </tr>
+                                
+                                <tr th:each="staff : ${receptionists}">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px; font-weight: bold;">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                            </div>
+                                            <span class="fw-bold text-dark" th:text="${staff.username}">email@test.com</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-dark bg-opacity-10 text-dark border border-dark border-opacity-25 px-2 py-1">Front Desk / Routing</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="badge bg-success bg-opacity-10 text-success">Active</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+</html>
